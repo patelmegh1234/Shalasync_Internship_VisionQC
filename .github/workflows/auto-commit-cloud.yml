@@ -1,0 +1,159 @@
+name: Daily Cloud Auto-Commit (6-9 PM IST, Mon-Sat)
+
+on:
+  schedule:
+    - cron: "7,22,37,52 12-16 * * 1-6"
+  workflow_dispatch:
+    inputs:
+      force_today:
+        description: "Bypass random 6-9 PM jitter and commit due entries now"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+
+jobs:
+  cloud-auto-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: main_wt
+          fetch-depth: 0
+
+      - name: Checkout _staging
+        uses: actions/checkout@v4
+        with:
+          ref: _staging
+          path: staging_wt
+          fetch-depth: 0
+
+      - name: Run deterministic random-jitter Mon-Sat commit
+        env:
+          FORCE_TODAY: ${{ github.event.inputs.force_today || 'false' }}
+          REPO_NAME: ${{ github.event.repository.name }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt
+          import hashlib
+          import json
+          import os
+          import shutil
+          import subprocess
+          from pathlib import Path
+
+          ist = dt.timezone(dt.timedelta(hours=5, minutes=30))
+          now_ist = dt.datetime.now(ist)
+          today = now_ist.date()
+
+          # Skip Sunday strictly
+          if today.weekday() == 6:
+              print("Sunday in IST; skipping.")
+              raise SystemExit(0)
+
+          main_wt = Path("main_wt")
+          staging_wt = Path("staging_wt")
+          sched_path = staging_wt / "roadmap_schedule.json"
+          state_path = staging_wt / "roadmap_state.json"
+          if not sched_path.exists():
+              print("No _staging roadmap found yet.")
+              raise SystemExit(0)
+
+          sched = json.loads(sched_path.read_text(encoding="utf-8"))
+          state = (
+              json.loads(state_path.read_text(encoding="utf-8"))
+              if state_path.exists()
+              else {"completed_dates": []}
+          )
+          completed = set(state.get("completed_dates", []))
+
+          # Random target minute between 18:00 and 21:00 IST
+          digest = hashlib.sha256(
+              f"{today.isoformat()}:{os.environ.get('REPO_NAME', '')}".encode()
+          ).hexdigest()
+          offset_min = int(digest[:8], 16) % 180
+          target_dt = dt.datetime.combine(today, dt.time(18, 0), tzinfo=ist) + dt.timedelta(
+              minutes=offset_min
+          )
+
+          force = os.environ.get("FORCE_TODAY", "false").lower() == "true"
+          due = [
+              e
+              for e in sched
+              if e["date"] not in completed and dt.date.fromisoformat(e["date"]) <= today
+          ]
+          if not due:
+              print(f"No due commits up to {today.isoformat()}.")
+              raise SystemExit(0)
+
+          has_past_due = any(dt.date.fromisoformat(e["date"]) < today for e in due)
+          if not force and not has_past_due and now_ist < target_dt:
+              print(
+                  f"Waiting for random slot {target_dt.strftime('%H:%M IST')} "
+                  f"(now {now_ist.strftime('%H:%M IST')})."
+              )
+              raise SystemExit(0)
+
+          subprocess.run(["git", "-C", str(main_wt), "config", "user.name", "Megh Patel"], check=True)
+          subprocess.run(
+              ["git", "-C", str(main_wt), "config", "user.email", "meghpatel29106@gmail.com"],
+              check=True,
+          )
+          subprocess.run(
+              ["git", "-C", str(staging_wt), "config", "user.name", "Megh Patel"], check=True
+          )
+          subprocess.run(
+              ["git", "-C", str(staging_wt), "config", "user.email", "meghpatel29106@gmail.com"],
+              check=True,
+          )
+
+          pushed_main = False
+          for entry in due:
+              d_str = entry["date"]
+              for rel in entry["files"]:
+                  if rel.startswith(".github/workflows/"):
+                      continue
+                  src = staging_wt / rel
+                  dst = main_wt / rel
+                  if src.exists():
+                      dst.parent.mkdir(parents=True, exist_ok=True)
+                      shutil.copy2(src, dst)
+              subprocess.run(["git", "-C", str(main_wt), "add", "-A"], check=True)
+              diff = subprocess.run(["git", "-C", str(main_wt), "diff", "--cached", "--quiet"])
+              if diff.returncode != 0:
+                  subprocess.run(
+                      ["git", "-C", str(main_wt), "commit", "-m", entry["commit_message"]],
+                      check=True,
+                  )
+                  pushed_main = True
+              completed.add(d_str)
+
+          if pushed_main:
+              subprocess.run(["git", "-C", str(main_wt), "push", "origin", "main"], check=True)
+
+          state["completed_dates"] = sorted(completed)
+          state["last_run_ist"] = now_ist.isoformat()
+          state_path.write_text(json.dumps(state, indent=2), encoding="utf-8")
+          subprocess.run(
+              ["git", "-C", str(staging_wt), "add", "roadmap_state.json"], check=True
+          )
+          s_diff = subprocess.run(
+              ["git", "-C", str(staging_wt), "diff", "--cached", "--quiet"]
+          )
+          if s_diff.returncode != 0:
+              subprocess.run(
+                  [
+                      "git",
+                      "-C",
+                      str(staging_wt),
+                      "commit",
+                      "-m",
+                      f"chore(auto): mark {today.isoformat()} committed",
+                  ],
+                  check=True,
+              )
+              subprocess.run(["git", "-C", str(staging_wt), "push", "origin", "_staging"], check=True)
+          PY
