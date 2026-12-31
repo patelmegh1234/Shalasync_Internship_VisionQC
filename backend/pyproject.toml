@@ -1,0 +1,17 @@
+[project]
+name = "visionqc-backend"
+version = "1.0.0"
+description = "VisionQC: Edge-Quantized Industrial Defect Detection & Active Learning Loop"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "S", "UP"]
+ignore = ["S101", "B008", "B905"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"

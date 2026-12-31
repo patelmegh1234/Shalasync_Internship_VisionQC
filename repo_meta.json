@@ -1,0 +1,15 @@
+{
+  "about": "Edge-quantized ONNX INT8 industrial defect detection with async micro-batching, uncertainty sampling active learning, Canvas studio, and gated model registry.",
+  "topics": [
+    "defect-detection",
+    "onnx-quantization",
+    "int8",
+    "active-learning",
+    "computer-vision",
+    "pytorch",
+    "fastapi",
+    "model-registry",
+    "edge-ai",
+    "mlops"
+  ]
+}

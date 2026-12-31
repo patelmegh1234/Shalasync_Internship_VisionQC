@@ -1,0 +1,36 @@
+{
+  "pytorch_fp32_mean_ms": 11.63,
+  "onnx_fp32": {
+    "map_50": 0.9795,
+    "mean_iou": 0.9036,
+    "per_class_ap": {
+      "solder_bridge": 1.0,
+      "scratch": 0.9959,
+      "pinhole": 0.9018,
+      "missing_pad": 1.0,
+      "open_circuit": 1.0
+    },
+    "mean_latency_ms": 5.53,
+    "p95_latency_ms": 8.02,
+    "model_size_kb": 2140.0
+  },
+  "onnx_int8": {
+    "map_50": 0.9803,
+    "mean_iou": 0.8999,
+    "per_class_ap": {
+      "solder_bridge": 1.0,
+      "scratch": 0.9959,
+      "pinhole": 0.9055,
+      "missing_pad": 1.0,
+      "open_circuit": 1.0
+    },
+    "mean_latency_ms": 5.02,
+    "p95_latency_ms": 7.06,
+    "model_size_kb": 553.3
+  },
+  "speedup_vs_pytorch_fp32": 2.32,
+  "speedup_vs_onnx_fp32": 1.1,
+  "effective_edge_speedup": 2.32,
+  "map_delta_pct": -0.08,
+  "training_seconds": 271.95
+}

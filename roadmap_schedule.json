@@ -1,0 +1,213 @@
+[
+  {
+    "date": "2027-02-13",
+    "weekday": "Saturday",
+    "phase": "Month 3 \u00b7 Week 1 (VisionQC)",
+    "commit_message": "chore(visionqc): initialize VisionQC FastAPI config, image magic-byte guards & lint",
+    "files": [
+      ".env.example",
+      "backend/pyproject.toml",
+      "backend/requirements.txt",
+      "backend/app/__init__.py",
+      "backend/app/core/__init__.py",
+      "backend/app/core/config.py",
+      "backend/app/core/security.py"
+    ]
+  },
+  {
+    "date": "2027-02-15",
+    "weekday": "Monday",
+    "phase": "Month 3 \u00b7 Week 1 (VisionQC)",
+    "commit_message": "feat(visionqc): build industrial PCB/surface defect dataset generator & sample tiles",
+    "files": [
+      "backend/app/ml/__init__.py",
+      "backend/app/ml/dataset.py",
+      "backend/samples/pcb_clean_pass.png",
+      "backend/samples/pcb_solder_bridge.png",
+      "backend/samples/pcb_multi_defect.png",
+      "backend/samples/pcb_low_light_uncertain.png"
+    ]
+  },
+  {
+    "date": "2027-02-16",
+    "weekday": "Tuesday",
+    "phase": "Month 3 \u00b7 Week 1 (VisionQC)",
+    "commit_message": "feat(visionqc): implement mAP@0.5, mean IoU & NMS evaluation harness",
+    "files": [
+      "backend/app/ml/metrics.py"
+    ]
+  },
+  {
+    "date": "2027-02-17",
+    "weekday": "Wednesday",
+    "phase": "Month 3 \u00b7 Week 1 (VisionQC)",
+    "commit_message": "feat(visionqc): design quantization-friendly EdgeDefectNet PyTorch architecture",
+    "files": [
+      "backend/app/ml/model.py"
+    ]
+  },
+  {
+    "date": "2027-02-18",
+    "weekday": "Thursday",
+    "phase": "Month 3 \u00b7 Week 1 (VisionQC)",
+    "commit_message": "feat(visionqc-ui): scaffold React TypeScript & Vite Edge Inspection Studio",
+    "files": [
+      "frontend/package.json",
+      "frontend/tsconfig.json",
+      "frontend/vite.config.ts",
+      "frontend/index.html",
+      "frontend/src/index.css",
+      "frontend/src/main.tsx",
+      "frontend/src/types.ts",
+      "frontend/src/utils/demoFallback.ts",
+      "frontend/public/samples/pcb_clean_pass.png",
+      "frontend/public/samples/pcb_solder_bridge.png",
+      "frontend/public/samples/pcb_multi_defect.png",
+      "frontend/public/samples/pcb_low_light_uncertain.png",
+      "frontend/vercel.json"
+    ]
+  },
+  {
+    "date": "2027-02-20",
+    "weekday": "Saturday",
+    "phase": "Month 3 \u00b7 Week 2 (VisionQC)",
+    "commit_message": "feat(visionqc): implement PyTorch training, ONNX FP32 export & static INT8 quantization",
+    "files": [
+      "backend/app/ml/train.py"
+    ]
+  },
+  {
+    "date": "2027-02-22",
+    "weekday": "Monday",
+    "phase": "Month 3 \u00b7 Week 2 (VisionQC)",
+    "commit_message": "feat(visionqc): commit trained FP32/INT8 ONNX artifacts & speedup benchmark report",
+    "files": [
+      "backend/artifacts/visionqc_fp32.pt",
+      "backend/artifacts/visionqc_fp32.onnx",
+      "backend/artifacts/visionqc_int8.onnx",
+      "backend/artifacts/quantization_benchmark.json"
+    ]
+  },
+  {
+    "date": "2027-02-23",
+    "weekday": "Tuesday",
+    "phase": "Month 3 \u00b7 Week 2 (VisionQC)",
+    "commit_message": "perf(visionqc): implement bounded async micro-batcher & memory-safe OpenCV pipeline",
+    "files": [
+      "backend/app/services/__init__.py",
+      "backend/app/services/inference.py"
+    ]
+  },
+  {
+    "date": "2027-02-24",
+    "weekday": "Wednesday",
+    "phase": "Month 3 \u00b7 Week 2 (VisionQC)",
+    "commit_message": "feat(visionqc-ui): build HTML5 Canvas detection overlay & FP32 vs INT8 comparator",
+    "files": [
+      "frontend/src/components/CanvasAnnotator.tsx"
+    ]
+  },
+  {
+    "date": "2027-02-25",
+    "weekday": "Thursday",
+    "phase": "Month 3 \u00b7 Week 2 (VisionQC)",
+    "commit_message": "test(visionqc): verify >=2x INT8 speedup, <=1.5% mAP delta & 1,000-frame zero-leak",
+    "files": [
+      "backend/tests/test_quantization_and_memory.py"
+    ]
+  },
+  {
+    "date": "2027-02-26",
+    "weekday": "Friday",
+    "phase": "Month 3 \u00b7 Week 2 (VisionQC)",
+    "commit_message": "ops(visionqc): configure frontend Nginx reverse proxy & security headers",
+    "files": [
+      "frontend/nginx.conf"
+    ]
+  },
+  {
+    "date": "2027-02-27",
+    "weekday": "Saturday",
+    "phase": "Month 3 \u00b7 Week 3 (VisionQC)",
+    "commit_message": "feat(visionqc): add Active Learning & Model Registry SQLAlchemy schema",
+    "files": [
+      "backend/app/db/__init__.py",
+      "backend/app/db/models.py"
+    ]
+  },
+  {
+    "date": "2027-03-01",
+    "weekday": "Monday",
+    "phase": "Month 3 \u00b7 Week 3 (VisionQC)",
+    "commit_message": "feat(visionqc): implement MinIO-compatible artifact store & gated promotion service",
+    "files": [
+      "backend/app/services/registry.py"
+    ]
+  },
+  {
+    "date": "2027-03-02",
+    "weekday": "Tuesday",
+    "phase": "Month 3 \u00b7 Week 3 (VisionQC)",
+    "commit_message": "feat(visionqc): expose inspection, uncertainty queue, annotation & registry APIs",
+    "files": [
+      "backend/app/api/__init__.py",
+      "backend/app/api/routes.py",
+      "backend/app/main.py"
+    ]
+  },
+  {
+    "date": "2027-03-03",
+    "weekday": "Wednesday",
+    "phase": "Month 3 \u00b7 Week 3 (VisionQC)",
+    "commit_message": "feat(visionqc-ui): deliver interactive Canvas Bounding-Box Editor & AL batch approval",
+    "files": [
+      "frontend/src/App.tsx"
+    ]
+  },
+  {
+    "date": "2027-03-04",
+    "weekday": "Thursday",
+    "phase": "Month 3 \u00b7 Week 3 (VisionQC)",
+    "commit_message": "test(visionqc): add Active Learning annotation & gated model promotion tests",
+    "files": [
+      "backend/tests/test_active_learning_and_registry.py"
+    ]
+  },
+  {
+    "date": "2027-03-06",
+    "weekday": "Saturday",
+    "phase": "Month 3 \u00b7 Week 4 (VisionQC)",
+    "commit_message": "build(visionqc): add non-root VisionQC backend & frontend Dockerfiles",
+    "files": [
+      "backend/Dockerfile",
+      "frontend/Dockerfile"
+    ]
+  },
+  {
+    "date": "2027-03-08",
+    "weekday": "Monday",
+    "phase": "Month 3 \u00b7 Week 4 (VisionQC)",
+    "commit_message": "ops(visionqc): package PostgreSQL + MinIO + API + Canvas Studio Docker Compose",
+    "files": [
+      "docker-compose.yml"
+    ]
+  },
+  {
+    "date": "2027-03-09",
+    "weekday": "Tuesday",
+    "phase": "Month 3 \u00b7 Week 4 (VisionQC)",
+    "commit_message": "docs(visionqc): publish full MLOps Active Learning & quantization benchmark README",
+    "files": [
+      "README.md"
+    ]
+  },
+  {
+    "date": "2027-03-10",
+    "weekday": "Wednesday",
+    "phase": "Month 3 \u00b7 Week 4 (Capstone Complete)",
+    "commit_message": "docs(capstone): finalize all 3 Shalasync ML Systems & Inference Capstones",
+    "files": [
+      "SECURITY.md"
+    ]
+  }
+]
