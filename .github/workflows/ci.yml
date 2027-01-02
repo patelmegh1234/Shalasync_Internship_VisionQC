@@ -51,7 +51,7 @@ jobs:
             python -m app.ml.train
           fi
       - name: Run Pytest Quantization Gate, Memory & Registry Suite
-        run: pytest -v
+        run: python -m pytest -v
 
   frontend-ci:
     needs: check-ready
