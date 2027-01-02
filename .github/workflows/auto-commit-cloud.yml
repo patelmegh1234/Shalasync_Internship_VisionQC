@@ -80,17 +80,20 @@ jobs:
           )
 
           force = os.environ.get("FORCE_TODAY", "false").lower() == "true"
-          due = [
+          past_due = [
               e
               for e in sched
-              if e["date"] not in completed and dt.date.fromisoformat(e["date"]) <= today
+              if e["date"] not in completed and dt.date.fromisoformat(e["date"]) < today
           ]
+          today_due = [
+              e
+              for e in sched
+              if e["date"] not in completed and dt.date.fromisoformat(e["date"]) == today
+          ]
+          due = list(past_due)
+          if force or now_ist >= target_dt:
+              due.extend(today_due)
           if not due:
-              print(f"No due commits up to {today.isoformat()}.")
-              raise SystemExit(0)
-
-          has_past_due = any(dt.date.fromisoformat(e["date"]) < today for e in due)
-          if not force and not has_past_due and now_ist < target_dt:
               print(
                   f"Waiting for random slot {target_dt.strftime('%H:%M IST')} "
                   f"(now {now_ist.strftime('%H:%M IST')})."
